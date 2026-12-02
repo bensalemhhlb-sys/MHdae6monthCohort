@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mostafa Hirch - DAE cybersecurity home lab portfolio">
+  <title>Home Lab Portfolio | Mostafa Hirch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="brand">
+      <img src="images/dae_logo_color.jpeg" alt="DAE logo" width="120" title="DAE cybersecurity cohort">
+      <p class="brand-name">Mostafa Hirch <span>Cybersecurity Home Lab</span></p>
+    </div>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="lab.html" title="OPNsense segmentation details">Lab Network</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#build">Build Steps</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="about">
+      <h1>My Cybersecurity Home Lab</h1>
+      <p>
+        During the DAE 6-month cybersecurity cohort I built a virtual home lab to
+        practise network defence. It started on UTM on a MacBook (Kali and Ubuntu on
+        192.168.64.0/24), moved to VirtualBox on my Windows host, and finally
+        placed an OPNsense firewall between a LAN and a DMZ.
+      </p>
+      <p>
+        <a class="button" href="lab.html">See how the network is segmented &rarr;</a>
+      </p>
+    </section>
+
+    <section id="tools">
+      <h2>Tools I use</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Virtualisation &amp; systems</h3>
+          <ul>
+            <li>VirtualBox (earlier: UTM on macOS)</li>
+            <li>Kali Linux - attacker / admin workstation</li>
+            <li>Ubuntu Server - target in the DMZ</li>
+            <li>OPNsense - firewall with WAN, LAN and DMZ interfaces</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Analysis &amp; detection</h3>
+          <ul>
+            <li>Nmap - host discovery and service scans</li>
+            <li>Wireshark and tcpdump - packet capture and analysis</li>
+            <li>
+              <a href="https://github.com/bensalemhhlb-sys/MHdae6monthCohort/tree/main/tools/logsentinel"
+                 target="_blank" rel="noopener noreferrer">LogSentinel</a>
+              - my Python log triage tool
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="build">
+      <h2>How I built the lab</h2>
+      <ol>
+        <li>Installed Kali and Ubuntu VMs and checked connectivity with <code>ping</code>.</li>
+        <li>Discovered hosts with <code>nmap -sn</code> and confirmed SSH on Ubuntu.</li>
+        <li>Moved to VirtualBox host-only networking and fixed a ufw rule that dropped traffic.</li>
+        <li>Captured cleartext Telnet, FTP and HTTP Basic traffic in Wireshark.</li>
+        <li>Deployed OPNsense with separate LAN and DMZ networks and least-privilege rules.</li>
+        <li>Verified the rules: blocked traffic showed "no response found" in Wireshark.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Mostafa Hirch - DAE Cybersecurity Cohort</p>
+    <p><a href="#top">Back to top</a> | <a href="lab.html">Lab Network</a></p>
+  </footer>
+</body>
+</html>

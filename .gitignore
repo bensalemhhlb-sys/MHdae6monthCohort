@@ -1,0 +1,24 @@
+# Secrets - never commit
+.env
+*.env
+!.env.example
+*.pem
+*.key
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Personal host log reports (contain real machine logs)
+tools/logsentinel/reports/
+
+# Large forensic artifacts (keep hashes, not images)
+*.raw
+*.mem
+*.lime
+*.dd
+*.E01
+*.vmdk
+*.vdi

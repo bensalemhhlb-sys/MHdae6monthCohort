@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OPNsense LAN/DMZ segmentation in my home lab">
+  <title>Lab Network | Mostafa Hirch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="brand">
+      <img src="images/dae_logo_color.jpeg" alt="DAE logo" width="120">
+      <p class="brand-name">Mostafa Hirch <span>Cybersecurity Home Lab</span></p>
+    </div>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="lab.html" aria-current="page">Lab Network</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section>
+      <h1>OPNsense network segmentation</h1>
+      <p>
+        From week 8 the lab runs behind an OPNsense firewall in VirtualBox. Kali sits on
+        the LAN as the admin workstation and Ubuntu sits in the DMZ as the server.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption>Firewall interfaces</caption>
+          <thead>
+            <tr><th scope="col">Interface</th><th scope="col">VirtualBox network</th><th scope="col">Address</th><th scope="col">Host</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>WAN (em0)</td><td>NAT Network</td><td>10.0.2.4</td><td>Internet uplink</td></tr>
+            <tr><td>LAN (em1)</td><td>intnet</td><td>192.168.10.1/24</td><td>Kali 192.168.10.10</td></tr>
+            <tr><td>DMZ (em2)</td><td>dmz</td><td>192.168.20.1/24</td><td>Ubuntu 192.168.20.10</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key rules</h2>
+      <ul>
+        <li>LAN: allow TCP from KALI_ADMIN to UBUNTU_SRV on ports 22 and 80 (logged).</li>
+        <li>LAN: block LAN net to DMZ net by default (logged).</li>
+        <li>DMZ: block DMZ to LAN and DMZ to the firewall (logged).</li>
+        <li>DMZ: allow web (80/443) only to non-private networks; deny everything else.</li>
+      </ul>
+      <p><a href="index.html">&larr; Back to the home page</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Mostafa Hirch - DAE Cybersecurity Cohort</p>
+    <p><a href="#top">Back to top</a> | <a href="index.html">Home</a></p>
+  </footer>
+</body>
+</html>

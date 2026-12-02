@@ -1,0 +1,2 @@
+{"timestamp": "2026-11-05T16:42:59.000+0000", "rule": {"level": 12, "description": "Multiple authentication failures followed by success", "id": "40112", "groups": ["authentication_success"]}, "agent": {"name": "web01"}, "data": {"srcip": "203.0.113.50"}}
+{"timestamp": "2026-11-05T16:48:59.000+0000", "rule": {"level": 7, "description": "Integrity checksum changed: /etc/passwd", "id": "550", "groups": ["syscheck"]}, "agent": {"name": "web01"}, "data": {}}

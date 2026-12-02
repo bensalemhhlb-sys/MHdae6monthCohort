@@ -1,0 +1,30 @@
+# Executed 2026-12-02 13:47:33 EST on Windows 11 host, Python 3.15.1
+# Command: python -B -m unittest -v   (folder: secure_software_development_1/code)
+test_E01_empty_inputs (test_secure_auth.EdgeCaseTests.test_E01_empty_inputs) ... ok
+test_E02_length_boundaries_12_and_128 (test_secure_auth.EdgeCaseTests.test_E02_length_boundaries_12_and_128) ... ok
+test_E03_1000_character_password_rejected_without_crash (test_secure_auth.EdgeCaseTests.test_E03_1000_character_password_rejected_without_crash) ... ok
+test_E04_unicode_password_accepted_and_nfkc_normalised (test_secure_auth.EdgeCaseTests.test_E04_unicode_password_accepted_and_nfkc_normalised) ... ok
+test_E05_unicode_and_homoglyph_usernames_rejected (test_secure_auth.EdgeCaseTests.test_E05_unicode_and_homoglyph_usernames_rejected) ... ok
+test_E06_sql_like_username_rejected (test_secure_auth.EdgeCaseTests.test_E06_sql_like_username_rejected) ... ok
+test_E07_sql_like_password_is_just_data (test_secure_auth.EdgeCaseTests.test_E07_sql_like_password_is_just_data) ... ok
+test_E08_nul_byte_and_non_string_input (test_secure_auth.EdgeCaseTests.test_E08_nul_byte_and_non_string_input) ... ok
+test_E09_lockout_expires_after_15_minutes (test_secure_auth.EdgeCaseTests.test_E09_lockout_expires_after_15_minutes) ... ok
+test_N01_wrong_password_generic_message (test_secure_auth.NegativeTests.test_N01_wrong_password_generic_message) ... ok
+test_N02_unknown_user_gets_identical_message (test_secure_auth.NegativeTests.test_N02_unknown_user_gets_identical_message) ... ok
+test_N03_weak_passwords_rejected (test_secure_auth.NegativeTests.test_N03_weak_passwords_rejected) ... ok
+test_N04_password_containing_username_rejected (test_secure_auth.NegativeTests.test_N04_password_containing_username_rejected) ... ok
+test_N05_invalid_usernames_rejected (test_secure_auth.NegativeTests.test_N05_invalid_usernames_rejected) ... ok
+test_N06_duplicate_registration_rejected_generically (test_secure_auth.NegativeTests.test_N06_duplicate_registration_rejected_generically) ... ok
+test_N07_lockout_after_five_failures_blocks_correct_password (test_secure_auth.NegativeTests.test_N07_lockout_after_five_failures_blocks_correct_password) ... ok
+test_N08_tampered_hash_fails_closed (test_secure_auth.NegativeTests.test_N08_tampered_hash_fails_closed) ... ok
+test_P01_valid_login_succeeds (test_secure_auth.PositiveTests.test_P01_valid_login_succeeds) ... ok
+test_P02_username_is_case_insensitive_and_trimmed (test_secure_auth.PositiveTests.test_P02_username_is_case_insensitive_and_trimmed) ... ok
+test_P03_hash_does_not_contain_plaintext (test_secure_auth.PositiveTests.test_P03_hash_does_not_contain_plaintext) ... ok
+test_P04_same_password_gets_different_salt_and_hash (test_secure_auth.PositiveTests.test_P04_same_password_gets_different_salt_and_hash) ... ok
+test_P05_successful_login_resets_failure_counter (test_secure_auth.PositiveTests.test_P05_successful_login_resets_failure_counter) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 4.536s
+
+OK
+# exit code: 0
